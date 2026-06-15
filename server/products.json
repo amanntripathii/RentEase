@@ -1,0 +1,188 @@
+[
+  {
+    "id": "2f799619-0808-43b7-b609-efb20545212b",
+    "name": "King Size Platform Bed",
+    "category": "furniture",
+    "subcategory": "beds"
+  },
+  {
+    "id": "82fa3e74-f348-40cb-8cef-827942127136",
+    "name": "3-Seater L-Shape Sofa",
+    "category": "furniture",
+    "subcategory": "sofas"
+  },
+  {
+    "id": "0bc5391d-56ec-4d6e-8531-8f4c993dfadd",
+    "name": "Compact 2-Seater Sofa",
+    "category": "furniture",
+    "subcategory": "sofas"
+  },
+  {
+    "id": "5e91ae53-701b-4a76-8c3f-f2ffa3a47f24",
+    "name": "Recliner Sofa Chair",
+    "category": "furniture",
+    "subcategory": "sofas"
+  },
+  {
+    "id": "9adfd878-40d0-4189-b794-bc7875b567c8",
+    "name": "Extendable Dining Table",
+    "category": "furniture",
+    "subcategory": "tables"
+  },
+  {
+    "id": "82782835-46e9-4fc1-bbab-334e8084bdfa",
+    "name": "Work From Home Desk",
+    "category": "furniture",
+    "subcategory": "tables"
+  },
+  {
+    "id": "fbd3b630-d3b7-42b6-a279-a8c9f9328ba8",
+    "name": "Coffee Table Set",
+    "category": "furniture",
+    "subcategory": "tables"
+  },
+  {
+    "id": "d96b81ad-c9ce-424c-a7cb-7b8e14665b72",
+    "name": "Ergonomic Office Chair",
+    "category": "furniture",
+    "subcategory": "chairs"
+  },
+  {
+    "id": "b2026977-4487-46a4-96f2-1ffaf8b90d06",
+    "name": "Accent Arm Chair",
+    "category": "furniture",
+    "subcategory": "chairs"
+  },
+  {
+    "id": "44a2d2b3-28b2-45cf-9895-6a61eeff9db1",
+    "name": "3-Door Sliding Wardrobe",
+    "category": "furniture",
+    "subcategory": "wardrobes"
+  },
+  {
+    "id": "0140d8d3-293e-411a-98a7-bf21a0edf51a",
+    "name": "Compact 2-Door Wardrobe",
+    "category": "furniture",
+    "subcategory": "wardrobes"
+  },
+  {
+    "id": "3fa54602-2897-4e3d-9cd8-79f6a0b6ba4e",
+    "name": "Single Door 190L Refrigerator",
+    "category": "appliances",
+    "subcategory": "refrigerators"
+  },
+  {
+    "id": "7ea41195-b4c2-4eaf-9b11-9fd8374fb6d8",
+    "name": "Side-by-Side 600L Refrigerator",
+    "category": "appliances",
+    "subcategory": "refrigerators"
+  },
+  {
+    "id": "ac05708c-0dad-4974-ada0-4b6735f252fb",
+    "name": "Front Load Washing Machine 7kg",
+    "category": "appliances",
+    "subcategory": "washing_machines"
+  },
+  {
+    "id": "387085e2-870c-48c4-90a5-465c58e86993",
+    "name": "Top Load Washing Machine 6.5kg",
+    "category": "appliances",
+    "subcategory": "washing_machines"
+  },
+  {
+    "id": "b68bb776-5a25-4a9a-a914-b71755ce4520",
+    "name": "43-inch Full HD Smart TV",
+    "category": "appliances",
+    "subcategory": "tvs"
+  },
+  {
+    "id": "1a68b53d-1e47-4d51-8839-7e0131a55cdc",
+    "name": "Convection Microwave 28L",
+    "category": "appliances",
+    "subcategory": "microwaves"
+  },
+  {
+    "id": "18997934-0ecf-4881-a681-fd2a01b78f66",
+    "name": "Solo Microwave 20L",
+    "category": "appliances",
+    "subcategory": "microwaves"
+  },
+  {
+    "id": "c8f1ceaa-aaab-4149-9653-e063a0d64e1c",
+    "name": "1.5 Ton 5-Star Inverter AC",
+    "category": "appliances",
+    "subcategory": "air_conditioners"
+  },
+  {
+    "id": "589c28d6-023b-4188-8e8d-8bc4c2ea0851",
+    "name": "1 Ton 3-Star Window AC",
+    "category": "appliances",
+    "subcategory": "air_conditioners"
+  },
+  {
+    "id": "4e95318c-7452-46f4-96f4-0fd21a83d600",
+    "name": "Single Study Bed with Storage",
+    "category": "furniture",
+    "subcategory": "beds"
+  },
+  {
+    "id": "ca92b912-e467-42e2-9dec-eb9afde98eb2",
+    "name": "2 Ton Cassette AC",
+    "category": "appliances",
+    "subcategory": "air_conditioners"
+  },
+  {
+    "id": "961c9b42-22b7-4c55-bdd8-30a5f76ea603",
+    "name": "Bookshelf with Cabinet",
+    "category": "furniture",
+    "subcategory": "wardrobes"
+  },
+  {
+    "id": "a53bb636-caf4-45aa-bf27-28eec0d38d19",
+    "name": "Study Chair (Ergonomic)",
+    "category": "furniture",
+    "subcategory": "chairs"
+  },
+  {
+    "id": "0805e64e-a8cb-4dfe-9516-01a87e254bca",
+    "name": "Air Purifier with HEPA Filter",
+    "category": "appliances",
+    "subcategory": "microwaves"
+  },
+  {
+    "id": "604a447b-f4f6-4206-b067-9cc33360f7d4",
+    "name": "Water Purifier RO+UV",
+    "category": "appliances",
+    "subcategory": "microwaves"
+  },
+  {
+    "id": "cdf29b9f-38cd-42ed-bcaf-8b0a28dc0bfc",
+    "name": "Double Door 340L Refrigerator",
+    "category": "appliances",
+    "subcategory": "refrigerators"
+  },
+  {
+    "id": "f73a0eb3-f52d-4fc0-83bc-af6d90d632f0",
+    "name": "55-inch 4K Smart TV",
+    "category": "appliances",
+    "subcategory": "tvs"
+  },
+  {
+    "id": "7d84912e-ef8f-4019-9c02-155d33b75e18",
+    "name": "Sleek Queen Bed Frame",
+    "category": "furniture",
+    "subcategory": "beds"
+  },
+  {
+    "id": "cd54d9e6-06aa-494f-bbe1-2169d876d3a0",
+    "name": "Google image (Aman)",
+    "category": "furniture",
+    "subcategory": "beds"
+  },
+  {
+    "id": "93d346a4-137d-494a-b78b-57d59b3cac41",
+    "name": "32-inch HD LED TV",
+    "category": "appliances",
+    "subcategory": "tvs"
+  }
+]
