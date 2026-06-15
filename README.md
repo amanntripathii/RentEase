@@ -12,7 +12,7 @@ A production-quality, full-stack rental platform built with **React + Vite**, **
 - **3-step checkout** (address → delivery date → payment)
 - **Active rental management** — extend, request return
 - **Maintenance ticket** submission with admin responses
-- **Profile management** with password change
+- **Profile management** with password change and profile pic upload
 
 ### Admin
 - **Analytics dashboard** with 8 KPI cards + 4 Chart.js visualizations
@@ -37,7 +37,7 @@ A production-quality, full-stack rental platform built with **React + Vite**, **
 | Database | PostgreSQL + raw SQL (`pg`) |
 | Auth | JWT (customer + admin) |
 | Images | Cloudinary + Multer |
-| Deployment | Docker + Docker Compose |
+| Deployment | Vercel (Frontend) + Render.com (Backend) + Neon.tech (Database) |
 
 ---
 
@@ -45,8 +45,7 @@ A production-quality, full-stack rental platform built with **React + Vite**, **
 
 ### Prerequisites
 - Node.js 18+
-- PostgreSQL 14+
-- (Optional) Docker
+- PostgreSQL 14+ or Neon.tech cloud database
 
 ### 1. Clone & Install
 
@@ -87,23 +86,6 @@ Backend API runs at **http://localhost:5000**
 
 ---
 
-## 🐳 Docker Deployment
-
-```bash
-# Build and start all services
-docker-compose up --build
-
-# Stop
-docker-compose down
-```
-
-Services:
-- Frontend: http://localhost:80
-- Backend: http://localhost:5000
-- PostgreSQL: localhost:5432
-
----
-
 ## 🧪 Demo Credentials
 
 | Role | Email | Password |
@@ -132,12 +114,11 @@ Demo/
 │   │   ├── routes/            # Route guards
 │   │   ├── services/          # Axios API service layer
 │   │   └── utils/             # Formatters, constants
-│   ├── vercel.json            # Vercel deployment
-│   └── nginx.conf             # Docker/nginx config
+│   └── vercel.json            # Vercel deployment config
 │
 ├── server/                    # Express.js backend
 │   ├── src/
-│   │   ├── config/            # DB pool, Cloudinary
+│   │   ├── config/            # DB pool, Cloudinary config
 │   │   ├── controllers/       # Request handlers
 │   │   ├── db/
 │   │   │   ├── migrations/    # SQL schema (001_init.sql)
@@ -148,9 +129,7 @@ Demo/
 │   │   ├── routes/            # Express route definitions
 │   │   ├── services/          # Business logic
 │   │   └── utils/             # JWT, helpers
-│   └── render.yaml            # Render.com deployment
-│
-└── docker-compose.yml         # Full-stack Docker orchestration
+│   └── render.yaml            # Render.com deployment config
 ```
 
 ---
@@ -158,16 +137,20 @@ Demo/
 ## ☁️ Deployment
 
 ### Frontend → Vercel
-1. Push `client/` to a GitHub repo
-2. Import in Vercel
-3. Set `VITE_API_URL` environment variable to your backend URL
-4. Deploy
+1. Push your repository to GitHub.
+2. Go to Vercel and import your project.
+3. Set the **Root Directory** to `client`.
+4. Add the `VITE_API_URL` environment variable pointing to your backend URL (e.g. `https://rentease-api.onrender.com/api`).
+5. Deploy.
 
 ### Backend → Render
-1. Push `server/` to a GitHub repo
-2. Create a new **Web Service** using `server/render.yaml`
-3. Add environment variables (Cloudinary, etc.)
-4. Deploy
+1. Go to Render and create a new **Web Service**.
+2. Connect your GitHub repository.
+3. Set the **Root Directory** to `server`.
+4. Set the build command to `npm install && npm run migrate`.
+5. Set the start command to `npm start`.
+6. Add the environment variables (e.g. `DATABASE_URL`, `JWT_SECRET`, `CLOUDINARY_*`).
+7. Deploy.
 
 ---
 
@@ -179,5 +162,4 @@ Demo/
 - **Rate limiting** on auth endpoints (10 req/15 min)
 - **Input validation** with `express-validator`
 - **CORS** restricted to configured origin
-- Non-root Docker user
-- Parameterized SQL queries (no SQL injection)
+- Parameterized SQL queries (protects against SQL injection)
