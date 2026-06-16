@@ -133,11 +133,15 @@ const PRODUCTS = [
 
 async function seedAdmin(client) {
   const hash = await bcrypt.hash(ADMIN.password, 12);
-  await client.query(
-    `INSERT INTO admins (name, email, password_hash) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING`,
+  const res = await client.query(
+    `INSERT INTO admins (name, email, password_hash) 
+     VALUES ($1, $2, $3) 
+     ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
+     RETURNING id`,
     [ADMIN.name, ADMIN.email, hash]
   );
   console.log('  ✅ Admin seeded');
+  return res.rows[0].id;
 }
 
 async function seedUsers(client) {
@@ -157,17 +161,17 @@ async function seedUsers(client) {
   return userIds;
 }
 
-async function seedProducts(client) {
+async function seedProducts(client, adminId) {
   const productIds = [];
   for (const p of PRODUCTS) {
     const res = await client.query(
       `INSERT INTO products (name, description, category, subcategory, brand, monthly_rent, security_deposit,
-         quantity_total, quantity_available, image_url, dimensions, condition)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+         quantity_total, quantity_available, image_url, dimensions, condition, admin_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
        ON CONFLICT DO NOTHING
        RETURNING id`,
       [p.name, p.description, p.category, p.subcategory, p.brand, p.monthly_rent,
-       p.security_deposit, p.quantity_total, p.quantity_available, p.image_url, p.dimensions, p.condition]
+       p.security_deposit, p.quantity_total, p.quantity_available, p.image_url, p.dimensions, p.condition, adminId]
     );
     if (res.rows[0]) productIds.push(res.rows[0].id);
   }
@@ -298,9 +302,9 @@ async function seed() {
     // Run migration to ensure schema exists
     await client.query(migrationSQL);
 
-    await seedAdmin(client);
+    const adminId = await seedAdmin(client);
     const userIds = await seedUsers(client);
-    const productIds = await seedProducts(client);
+    const productIds = await seedProducts(client, adminId);
     await seedSampleRentals(client, userIds, productIds);
 
     await client.query('COMMIT');

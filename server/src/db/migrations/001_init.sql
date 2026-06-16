@@ -43,6 +43,7 @@ CREATE INDEX IF NOT EXISTS idx_admins_email ON admins(email);
 -- ============================================================
 CREATE TABLE IF NOT EXISTS products (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  admin_id UUID REFERENCES admins(id),
   name VARCHAR(255) NOT NULL,
   description TEXT,
   category VARCHAR(50) NOT NULL CHECK (category IN ('furniture', 'appliances')),
