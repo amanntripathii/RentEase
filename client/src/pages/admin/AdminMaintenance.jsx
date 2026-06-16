@@ -49,9 +49,9 @@ export default function AdminMaintenance() {
 
   return (
     <div className="page-container">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <h1 className="section-header text-2xl">Maintenance Management</h1>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-44 text-sm">
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-full sm:w-44 text-sm">
           <option value="">All</option>
           {Object.entries(MAINTENANCE_STATUSES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select>

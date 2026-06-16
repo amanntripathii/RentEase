@@ -78,7 +78,7 @@ export default function AdminProducts() {
 
   return (
     <div className="page-container">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <h1 className="section-header text-2xl">Products Management</h1>
         <button onClick={openCreate} className="btn-primary gap-2 btn-sm"><PlusIcon className="w-4 h-4" />Add Product</button>
       </div>
@@ -141,7 +141,7 @@ export default function AdminProducts() {
       {/* Create/Edit Modal */}
       <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editing ? 'Edit Product' : 'Add Product'} size="lg">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="col-span-2">
               <label className="label">Product Name</label>
               <input {...register('name', { required: 'Required' })} className={`input ${errors.name ? 'input-error' : ''}`} />

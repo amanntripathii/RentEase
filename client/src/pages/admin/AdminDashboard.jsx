@@ -38,7 +38,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* KPI Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <DashboardCard icon={CubeIcon} label="Active Rentals" value={kpis.activeRentals} color="primary" />
         <DashboardCard icon={CurrencyRupeeIcon} label="Monthly Revenue" value={formatCurrency(kpis.monthlyRevenue)} color="accent" />
         <DashboardCard icon={ChartBarIcon} label="Inventory Utilization" value={`${kpis.inventoryUtilizationRate}%`} color="success" />

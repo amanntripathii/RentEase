@@ -175,7 +175,7 @@
 
   /* Table */
   .table-wrapper {
-    @apply glass-card overflow-hidden;
+    @apply glass-card overflow-x-auto;
   }
 
   .table-header {
