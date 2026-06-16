@@ -12,7 +12,7 @@ A production-quality, full-stack rental platform built with **React + Vite**, **
 - **3-step checkout** (address → delivery date → payment)
 - **Active rental management** — extend, request return
 - **Maintenance ticket** submission with admin responses
-- **Profile management** with password change and profile pic upload
+- **Profile management** with password change and instant profile picture upload
 
 ### Admin
 - **Analytics dashboard** with 8 KPI cards + 4 Chart.js visualizations
@@ -41,57 +41,83 @@ A production-quality, full-stack rental platform built with **React + Vite**, **
 
 ---
 
-## 🚀 Quick Start
+## 🔑 Environment Variables Configuration
+
+To run this application locally or in production, you must set up the following environment variables:
+
+### Frontend (`client/.env`)
+```env
+VITE_API_URL=http://localhost:5000/api  # Your Backend API base URL
+```
+
+### Backend (`server/.env`)
+```env
+PORT=5000
+NODE_ENV=development                    # set to 'production' on Render
+DATABASE_URL=your_postgres_connection_string
+JWT_SECRET=your_secure_jwt_secret_key
+JWT_EXPIRES_IN=7d
+
+# Cloudinary Credentials (For image uploads)
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+---
+
+## 🚀 Local Quick Start
 
 ### Prerequisites
 - Node.js 18+
 - PostgreSQL 14+ or Neon.tech cloud database
 
-### 1. Clone & Install
+### 1. Clone & Install Dependencies
 
 ```bash
-# Backend
+# Install server dependencies
 cd server
 npm install
-cp .env.example .env
-# Fill in .env values
 
-# Frontend
+# Install client dependencies
 cd ../client
 npm install
 ```
 
 ### 2. Database Setup
 
+Create a PostgreSQL database and add its connection string as `DATABASE_URL` in `server/.env`. Then run:
+
 ```bash
 cd server
-node src/db/migrate.js    # Apply schema
-node src/db/seed.js       # Load demo data
+npm run migrate      # Create database tables and schema
+npm run seed         # Populate database with default products, admin, and test users
+node update_images.js  # Apply high-quality verified images to products
 ```
 
 ### 3. Run Development Servers
 
 ```bash
-# Terminal 1 - Backend
+# Terminal 1 - Start Backend API
 cd server
 npm run dev
 
-# Terminal 2 - Frontend
+# Terminal 2 - Start Frontend Client
 cd client
 npm run dev
 ```
 
-Frontend runs at **http://localhost:3000**  
-Backend API runs at **http://localhost:5000**
+* Frontend runs at **http://localhost:5173**  
+* Backend API runs at **http://localhost:5000**
 
 ---
 
-## 🧪 Demo Credentials
+## 🧪 Default Test Credentials
 
 | Role | Email | Password |
 |------|-------|----------|
-| Customer | arjun@example.com | User@123 |
-| Admin | admin@rentease.com | Admin@123 |
+| **Customer** | `arjun@example.com` | `User@123` |
+| **Admin** | `admin@rentease.com` | `Admin@123` |
 
 ---
 
@@ -129,37 +155,40 @@ Demo/
 │   │   ├── routes/            # Express route definitions
 │   │   ├── services/          # Business logic
 │   │   └── utils/             # JWT, helpers
-│   └── render.yaml            # Render.com deployment config
+│   ├── render.yaml            # Render.com deployment config
+│   └── update_images.js       # Synchronizes product images in database
 ```
 
 ---
 
-## ☁️ Deployment
+## ☁️ Production Deployment
 
-### Frontend → Vercel
-1. Push your repository to GitHub.
-2. Go to Vercel and import your project.
-3. Set the **Root Directory** to `client`.
-4. Add the `VITE_API_URL` environment variable pointing to your backend URL (e.g. `https://rentease-api.onrender.com/api`).
-5. Deploy.
+### 1. Database (Neon.tech)
+1. Sign up on Neon.tech and create a PostgreSQL project.
+2. Copy the Connection String.
 
-### Backend → Render
-1. Go to Render and create a new **Web Service**.
-2. Connect your GitHub repository.
-3. Set the **Root Directory** to `server`.
-4. Set the build command to `npm install && npm run migrate`.
-5. Set the start command to `npm start`.
-6. Add the environment variables (e.g. `DATABASE_URL`, `JWT_SECRET`, `CLOUDINARY_*`).
-7. Deploy.
+### 2. Backend (Render.com)
+1. Create a new **Web Service** and connect your GitHub repository.
+2. Set the **Root Directory** to `server`.
+3. Set the build command to `npm install && npm run migrate`.
+4. Set the start command to `npm start`.
+5. Add the environment variables from the `server/.env` configuration (e.g. `DATABASE_URL`, `JWT_SECRET`, `CLOUDINARY_*`).
+6. Deploy and copy your backend URL.
+
+### 3. Frontend (Vercel)
+1. Import your project in Vercel.
+2. Set the **Root Directory** to `client`.
+3. Add the `VITE_API_URL` environment variable pointing to your backend API URL (e.g. `https://your-api.onrender.com/api`).
+4. Deploy.
 
 ---
 
-## 🔒 Security
+## 🔒 Security Features
 
-- **bcrypt** (12 rounds) password hashing
+- **bcrypt** (12 rounds) secure password hashing
 - **JWT** authentication with separate customer/admin tokens
 - **Helmet.js** security headers
-- **Rate limiting** on auth endpoints (10 req/15 min)
+- **Rate limiting** on authentication endpoints to prevent brute force
 - **Input validation** with `express-validator`
-- **CORS** restricted to configured origin
-- Parameterized SQL queries (protects against SQL injection)
+- **CORS** restricted to configured client origin (`CLIENT_URL`)
+- Fully parameterized SQL queries to protect against SQL Injection
