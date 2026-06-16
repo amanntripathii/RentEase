@@ -72,17 +72,13 @@ const skipNames = ['Jio sim', 'Google image (Aman)'];
 
 async function run() {
   try {
-    const adminRes = await db.query("SELECT id FROM admins WHERE email = 'admin@rentease.com' LIMIT 1");
-    const adminId = adminRes.rows[0]?.id;
-    if (!adminId) { console.error('admin@rentease.com not found'); return; }
-
     const done = new Set();
     for (const { name, url } of fixes) {
       if (skipNames.includes(name) || done.has(name)) continue;
       done.add(name);
       const res = await db.query(
-        "UPDATE products SET image_url = $1 WHERE admin_id = $2 AND name = $3 RETURNING id",
-        [url, adminId, name]
+        "UPDATE products SET image_url = $1 WHERE name = $2 RETURNING id",
+        [url, name]
       );
       console.log(res.rows.length > 0 ? `✅ ${name}` : `⚠️  NOT FOUND: ${name}`);
     }
